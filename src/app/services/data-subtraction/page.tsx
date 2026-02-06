@@ -1,8 +1,8 @@
-
 'use client';
 
 import { useState } from 'react';
-import { Eraser, Loader2, Target, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Eraser, Loader2, Target, Sparkles, CheckCircle2, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -35,53 +35,57 @@ export default function DataSubtractionPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 font-body">
+    <div className="min-h-screen bg-white font-body selection:bg-black selection:text-white">
       <Navigation />
-      <main className="container mx-auto px-4 py-12 max-w-4xl">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="bg-purple-600 p-3 rounded-2xl">
-            <Eraser className="h-8 w-8 text-white" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900 font-headline">Data Subtraction Engine</h1>
-            <p className="text-muted-foreground">Extract the Golden Signals. Delete the noise.</p>
+      <main className="container mx-auto px-4 py-20 max-w-4xl animate-reveal">
+        <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest mb-12 hover:line-through">
+          <ArrowLeft size={14} /> Back to Hub
+        </Link>
+        
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="space-y-4">
+            <div className="bg-black w-12 h-12 flex items-center justify-center">
+              <Eraser className="h-6 w-6 text-white" />
+            </div>
+            <h1 className="text-6xl font-black tracking-tighter uppercase italic">Subtraction</h1>
+            <p className="text-muted-foreground text-lg font-medium">Extract the Golden Signals. Delete the noise.</p>
           </div>
         </div>
 
-        <div className="grid gap-8">
-          <Card className="border-none shadow-lg">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Target className="h-5 w-5 text-primary" />
+        <div className="grid gap-12">
+          <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+            <CardHeader className="border-b-2 border-black pb-8">
+              <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
+                <Target className="h-5 w-5" />
                 Input Complex Dataset
               </CardTitle>
-              <CardDescription>Tell us about your data swamp, and we'll find the dry land.</CardDescription>
+              <CardDescription className="text-black/60 font-medium">Define your data parameters for signal extraction.</CardDescription>
             </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="datasetDescription">Dataset Context</Label>
-                  <Input id="datasetDescription" name="datasetDescription" placeholder="e.g., Q3 Global Sales CSV with 50 columns..." required />
+            <CardContent className="pt-10">
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="space-y-3">
+                  <Label htmlFor="datasetDescription" className="text-[10px] font-black uppercase tracking-widest">Dataset Context</Label>
+                  <Input id="datasetDescription" name="datasetDescription" placeholder="e.g., Global Sales Database (Q3)" required className="rounded-none border-black h-12" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="businessObjective">Primary Objective</Label>
-                  <Input id="businessObjective" name="businessObjective" placeholder="e.g., Find why retention dropped in Europe" required />
+                <div className="space-y-3">
+                  <Label htmlFor="businessObjective" className="text-[10px] font-black uppercase tracking-widest">Primary Objective</Label>
+                  <Input id="businessObjective" name="businessObjective" placeholder="e.g., Identify churn drivers" required className="rounded-none border-black h-12" />
                 </div>
-                <div className="space-y-2">
-                  <Label htmlFor="dataSample">Data Sample (First few rows or structure)</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="dataSample" className="text-[10px] font-black uppercase tracking-widest">Data Structure</Label>
                   <Textarea 
                     id="dataSample" 
                     name="dataSample" 
-                    className="min-h-[150px] font-mono text-sm" 
-                    placeholder="id, date, region, product_id, user_id, session_time, bounce_rate..." 
+                    className="min-h-[150px] rounded-none border-black font-mono text-xs p-4" 
+                    placeholder="id, timestamp, region, category, value..." 
                     required 
                   />
                 </div>
-                <Button type="submit" className="w-full bg-primary py-6 text-lg" disabled={loading}>
+                <Button type="submit" className="w-full rounded-none h-16 text-lg font-black uppercase tracking-widest hover:scale-[1.02] transition-transform" disabled={loading}>
                   {loading ? (
-                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Identifying Golden Signals...</>
+                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Processing...</>
                   ) : (
-                    <><Sparkles className="mr-2 h-5 w-5" /> Subtraction Process</>
+                    <><Sparkles className="mr-2 h-5 w-5" /> Execute Subtraction</>
                   )}
                 </Button>
               </form>
@@ -89,38 +93,26 @@ export default function DataSubtractionPage() {
           </Card>
 
           {result && (
-            <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              <h2 className="text-2xl font-bold text-primary flex items-center gap-2">
-                <CheckCircle2 className="h-6 w-6 text-green-500" />
-                Signals Extracted
+            <div className="space-y-10 animate-reveal pb-20">
+              <h2 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3">
+                <CheckCircle2 className="h-8 w-8 text-black" />
+                Signals Found
               </h2>
-              <div className="grid gap-6">
-                <Card className="border-l-4 border-l-purple-500 bg-white">
-                  <CardHeader>
-                    <CardTitle className="text-lg">Executive Summary</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-slate-700 whitespace-pre-wrap leading-relaxed">{result.goldenSignalsSummary}</p>
-                  </CardContent>
-                </Card>
+              <div className="grid gap-1 bg-black border border-black shadow-2xl">
+                <div className="bg-white p-10">
+                  <div className="text-[10px] font-black uppercase tracking-[0.2em] mb-6 text-black/40">Executive Summary</div>
+                  <p className="text-xl font-bold leading-tight whitespace-pre-wrap">{result.goldenSignalsSummary}</p>
+                </div>
                 
-                <div className="grid md:grid-cols-2 gap-6">
-                  <Card className="bg-slate-900 text-slate-100">
-                    <CardHeader>
-                      <CardTitle className="text-sm font-bold uppercase tracking-widest text-primary">Key Metrics</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="text-slate-300">{result.keyMetrics}</p>
-                    </CardContent>
-                  </Card>
-                  <Card className="bg-accent text-white border-none shadow-lg shadow-accent/20">
-                    <CardHeader>
-                      <CardTitle className="text-sm font-bold uppercase tracking-widest opacity-90">Potential Impact</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                      <p className="font-medium text-lg">{result.potentialImpact}</p>
-                    </CardContent>
-                  </Card>
+                <div className="grid md:grid-cols-2 gap-px">
+                  <div className="bg-black text-white p-10">
+                    <div className="text-[10px] font-black uppercase tracking-[0.2em] mb-6 text-white/40">Key Metrics</div>
+                    <p className="text-sm font-medium leading-relaxed opacity-80">{result.keyMetrics}</p>
+                  </div>
+                  <div className="bg-white p-10">
+                    <div className="text-[10px] font-black uppercase tracking-[0.2em] mb-6 text-black/40">Impact Forecast</div>
+                    <p className="text-2xl font-black tracking-tight italic">{result.potentialImpact}</p>
+                  </div>
                 </div>
               </div>
             </div>

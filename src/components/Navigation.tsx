@@ -56,8 +56,7 @@ export default function Navigation() {
           <nav className="flex flex-col md:flex-row gap-8 md:gap-10 items-center">
             {[
               { label: 'Home', href: '/' },
-              { label: 'Protocols', href: '/services' },
-              { label: 'Contact', href: '/contact' }
+              { label: 'Protocols', href: '/services' }
             ].map((item, i) => (
               <Link 
                 key={item.label}
@@ -65,7 +64,7 @@ export default function Navigation() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
                   "relative text-lg md:text-xs font-black uppercase tracking-widest group transition-all duration-300 animate-reveal",
-                  i === 1 ? "delay-100" : i === 2 ? "delay-150" : ""
+                  i === 1 ? "delay-100" : ""
                 )}
               >
                 <span className="relative z-10 group-hover:opacity-70 transition-opacity">{item.label}</span>
@@ -85,11 +84,11 @@ export default function Navigation() {
           </nav>
           
           <Link 
-            href="/services" 
+            href="/contact" 
             onClick={() => setIsMobileMenuOpen(false)}
             className="bg-black text-white px-10 py-4 md:px-8 md:py-3 text-sm md:text-xs font-black uppercase tracking-widest hover:bg-black/90 transition-all active:scale-95 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 animate-reveal delay-300"
           >
-            Get Briefed
+            Contact
           </Link>
         </div>
       </div>

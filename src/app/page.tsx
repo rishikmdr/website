@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -62,7 +63,6 @@ const team = [
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bg');
-  const protocolImage = PlaceHolderImages.find(img => img.id === 'protocol-end');
 
   return (
     <div className="min-h-screen flex flex-col font-body selection:bg-black selection:text-white">
@@ -112,12 +112,15 @@ export default function Home() {
       {/* Services Grid */}
       <section id="services" className="py-20 md:py-32 px-4 sm:px-8 container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-black border border-black shadow-2xl overflow-hidden">
+          {/* Header Cell spanning 2 columns */}
           <div className="bg-white p-10 sm:p-16 lg:col-span-2 flex flex-col justify-center space-y-6 md:space-y-8">
             <h2 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter uppercase italic leading-[0.9] md:leading-[0.8]">Choose Your<br className="hidden md:block" />Protocol</h2>
-            <p className="text-muted-foreground max-w-md text-lg sm:text-xl font-medium">
+            <p className="text-muted-foreground max-md text-lg sm:text-xl font-medium">
               Precision engineering for executive decision making. Stop managing Big Data; start using it.
             </p>
           </div>
+          
+          {/* Individual Protocol Links */}
           {USPs.map((usp) => (
             <Link 
               key={usp.title} 
@@ -139,20 +142,13 @@ export default function Home() {
               </div>
             </Link>
           ))}
-          {/* Filling the final grid space with an image */}
-          <div className="relative bg-black min-h-[300px] hidden lg:block">
-            {protocolImage && (
-              <Image 
-                src={protocolImage.imageUrl} 
-                alt={protocolImage.description}
-                fill
-                className="object-cover grayscale opacity-50"
-                data-ai-hint={protocolImage.imageHint}
-              />
-            )}
-            <div className="absolute inset-0 flex items-center justify-center">
-               <div className="text-[10px] font-black uppercase tracking-[1em] text-white/40">Certainty</div>
-            </div>
+
+          {/* Merged Concluding Box spanning the last two columns */}
+          <div className="bg-white p-10 sm:p-16 lg:col-span-2 flex flex-col justify-center space-y-6 md:space-y-8">
+            <div className="text-[10px] font-black uppercase tracking-[0.5em] text-black/40">Operational Architecture</div>
+            <p className="text-muted-foreground max-w-2xl text-lg sm:text-xl font-medium leading-relaxed">
+              Precision engineering for executive decision making. Stop managing Big Data; start using it.
+            </p>
           </div>
         </div>
       </section>

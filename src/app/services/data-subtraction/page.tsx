@@ -1,7 +1,8 @@
+
 'use client';
 
-import { useState } from 'react';
-import { Eraser, Loader2, Target, Sparkles, CheckCircle2, ArrowLeft } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Eraser, Loader2, Target, Sparkles, CheckCircle2, ArrowLeft, Upload, FileText } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,19 @@ import { identifyGoldenSignals, IdentifyGoldenSignalsOutput } from '@/ai/flows/i
 export default function DataSubtractionPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<IdentifyGoldenSignalsOutput | null>(null);
+  const [fileContent, setFileContent] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setFileContent(event.target?.result as string);
+      };
+      reader.readAsText(file);
+    }
+  };
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,7 +37,7 @@ export default function DataSubtractionPage() {
     try {
       const output = await identifyGoldenSignals({
         datasetDescription: formData.get('datasetDescription') as string,
-        dataSample: formData.get('dataSample') as string,
+        dataSample: fileContent || (formData.get('dataSample') as string),
         businessObjective: formData.get('businessObjective') as string,
       });
       setResult(output);
@@ -59,7 +73,7 @@ export default function DataSubtractionPage() {
                 <Target className="h-5 w-5" />
                 Input Complex Dataset
               </CardTitle>
-              <CardDescription className="text-black/60 font-medium">Define your data parameters for signal extraction.</CardDescription>
+              <CardDescription className="text-black/60 font-medium">Upload a file or paste your data parameters.</CardDescription>
             </CardHeader>
             <CardContent className="pt-10">
               <form onSubmit={handleSubmit} className="space-y-8">
@@ -72,14 +86,39 @@ export default function DataSubtractionPage() {
                   <Input id="businessObjective" name="businessObjective" placeholder="e.g., Identify churn drivers" required className="rounded-none border-black h-12" />
                 </div>
                 <div className="space-y-3">
-                  <Label htmlFor="dataSample" className="text-[10px] font-black uppercase tracking-widest">Data Structure</Label>
+                  <div className="flex justify-between items-center">
+                    <Label htmlFor="dataSample" className="text-[10px] font-black uppercase tracking-widest">Data Structure / Sample</Label>
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      size="sm" 
+                      className="rounded-none h-8 border-black text-[10px] font-black uppercase tracking-widest"
+                      onClick={() => fileInputRef.current?.click()}
+                    >
+                      <Upload className="h-3 w-3 mr-2" /> Upload CSV/JSON
+                    </Button>
+                    <input 
+                      type="file" 
+                      ref={fileInputRef} 
+                      className="hidden" 
+                      accept=".csv,.json,.txt" 
+                      onChange={handleFileUpload}
+                    />
+                  </div>
                   <Textarea 
                     id="dataSample" 
                     name="dataSample" 
+                    value={fileContent}
+                    onChange={(e) => setFileContent(e.target.value)}
                     className="min-h-[150px] rounded-none border-black font-mono text-xs p-4" 
                     placeholder="id, timestamp, region, category, value..." 
                     required 
                   />
+                  {fileContent && (
+                    <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-black/40">
+                      <FileText className="h-3 w-3" /> Data loaded from file
+                    </div>
+                  )}
                 </div>
                 <Button type="submit" className="w-full rounded-none h-16 text-lg font-black uppercase tracking-widest hover:scale-[1.02] transition-transform" disabled={loading}>
                   {loading ? (

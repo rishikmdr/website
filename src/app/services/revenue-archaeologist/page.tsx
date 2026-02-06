@@ -1,7 +1,8 @@
+
 'use client';
 
-import { useState } from 'react';
-import { Archive, Loader2, Coins, Search, History, Lightbulb, ArrowLeft } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Archive, Loader2, Coins, Search, History, Lightbulb, ArrowLeft, Upload, FileText } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,19 @@ import { surfaceHiddenRevenueOpportunities, SurfaceHiddenRevenueOpportunitiesOut
 export default function RevenueArchaeologistPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<SurfaceHiddenRevenueOpportunitiesOutput | null>(null);
+  const [fileContent, setFileContent] = useState('');
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setFileContent(event.target?.result as string);
+      };
+      reader.readAsText(file);
+    }
+  };
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -21,7 +35,7 @@ export default function RevenueArchaeologistPage() {
     
     try {
       const output = await surfaceHiddenRevenueOpportunities({
-        datasetDescription: formData.get('datasetDescription') as string,
+        datasetDescription: (formData.get('datasetDescription') as string) + (fileContent ? ` \n\nAttached Data:\n${fileContent}` : ''),
       });
       setResult(output);
     } catch (error) {
@@ -52,11 +66,30 @@ export default function RevenueArchaeologistPage() {
         <div className="grid gap-12">
           <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
             <CardHeader className="border-b-2 border-black pb-8">
-              <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
-                <History className="h-5 w-5" />
-                Describe Legacy Archive
-              </CardTitle>
-              <CardDescription className="text-black/60 font-medium">Define the parameters of your dark data archives.</CardDescription>
+              <div className="flex justify-between items-start">
+                <div>
+                  <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
+                    <History className="h-5 w-5" />
+                    Describe Legacy Archive
+                  </CardTitle>
+                  <CardDescription className="text-black/60 font-medium">Define parameters or upload log archives.</CardDescription>
+                </div>
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm" 
+                  className="rounded-none border-black text-[10px] font-black uppercase tracking-widest h-10"
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <Upload className="h-4 w-4 mr-2" /> Upload Logs
+                </Button>
+                <input 
+                  type="file" 
+                  ref={fileInputRef} 
+                  className="hidden" 
+                  onChange={handleFileUpload}
+                />
+              </div>
             </CardHeader>
             <CardContent className="pt-10">
               <form onSubmit={handleSubmit} className="space-y-8">
@@ -65,10 +98,16 @@ export default function RevenueArchaeologistPage() {
                   <Textarea 
                     id="datasetDescription" 
                     name="datasetDescription" 
-                    className="min-h-[250px] rounded-none border-black p-6 text-sm font-medium" 
-                    placeholder="e.g., 4TB of raw JSON server logs from 2014-2019. Transaction attempts, abandoned carts, failed discount codes..." 
+                    className="min-h-[200px] rounded-none border-black p-6 text-sm font-medium" 
+                    placeholder="e.g., 4TB of raw JSON server logs from 2014-2019..." 
                     required 
                   />
+                  {fileContent && (
+                    <div className="p-4 bg-black/5 border border-dashed border-black/20 text-[10px] font-black uppercase tracking-widest flex items-center justify-between">
+                      <div className="flex items-center gap-2"><FileText size={14} /> Log data attached</div>
+                      <button type="button" onClick={() => setFileContent('')} className="hover:underline">Clear</button>
+                    </div>
+                  )}
                 </div>
                 <Button type="submit" className="w-full h-16 rounded-none text-lg font-black uppercase tracking-widest bg-black text-white hover:scale-[1.02] transition-transform" disabled={loading}>
                   {loading ? (
@@ -95,9 +134,6 @@ export default function RevenueArchaeologistPage() {
                   <div className="text-[10px] font-black uppercase tracking-[0.5em] text-white/40">Excavation Report</div>
                   <div className="prose prose-invert max-w-none text-white text-xl font-bold leading-tight italic uppercase whitespace-pre-wrap">
                     {result.revenueOpportunities}
-                  </div>
-                  <div className="pt-12 border-t border-white/10 text-[10px] font-black uppercase tracking-[0.3em] opacity-30 italic">
-                    Certified Quasar Revenue Audit Protocol
                   </div>
                 </div>
               </div>

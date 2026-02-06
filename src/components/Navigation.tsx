@@ -2,13 +2,15 @@
 'use client';
 
 import Link from 'next/link';
-import { Zap, Menu, X } from 'lucide-react';
+import { Zap, Menu, X, Settings } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { useUser } from '@/firebase';
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user } = useUser();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -70,6 +72,16 @@ export default function Navigation() {
                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-black transition-all duration-300 group-hover:w-full" />
               </Link>
             ))}
+            {user && (
+              <Link 
+                href="/admin" 
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="flex items-center gap-2 text-lg md:text-xs font-black uppercase tracking-widest group animate-reveal delay-150"
+              >
+                <Settings size={14} className="group-hover:rotate-90 transition-transform" /> 
+                <span className="group-hover:opacity-70">Admin</span>
+              </Link>
+            )}
           </nav>
           
           <Link 

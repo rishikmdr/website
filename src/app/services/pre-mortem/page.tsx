@@ -1,9 +1,17 @@
 'use client';
 
-import { ShieldAlert, AlertTriangle, ListChecks, HelpCircle, Activity, ArrowLeft, Zap, Target } from 'lucide-react';
+import { ShieldAlert, AlertTriangle, ListChecks, HelpCircle, Activity, ArrowLeft, Zap, Target, Radar } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
+
+const riskData = [
+  { name: 'Market', value: 40 },
+  { name: 'Ops', value: 30 },
+  { name: 'Tech', value: 20 },
+  { name: 'Legal', value: 10 },
+];
 
 export default function PreMortemPage() {
   const sampleScenarios = [
@@ -38,7 +46,6 @@ export default function PreMortemPage() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12">
-          {/* Overview */}
           <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
             <CardHeader className="border-b-2 border-black pb-8">
               <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -51,7 +58,7 @@ export default function PreMortemPage() {
               <div className="prose prose-neutral max-w-none">
                 <p className="text-lg font-medium leading-relaxed">
                   Most projects fail not from technical incompetence, but from unexamined assumptions. <span className="font-black italic underline ml-1">The Pre-Mortem Protocol</span> assumes the project has already failed. 
-                  We work backward to identify every possible cause—from market shifts to internal team burnout—and develop defensive mitigation strategies for each one.
+                  We work backward to identify every possible cause and develop defensive mitigation strategies.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-6 border-t border-black/10 pt-8">
@@ -67,9 +74,21 @@ export default function PreMortemPage() {
             </CardContent>
           </Card>
 
-          {/* Sample Scenarios */}
           <div className="space-y-8">
-            <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-black/40">Active Simulation Output (Sample)</h2>
+            <div className="flex justify-between items-end">
+              <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-black/40">Active Simulation Output (Sample)</h2>
+              <div className="w-24 h-24 border border-black/10 p-2">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie data={riskData} innerRadius={20} outerRadius={35} paddingAngle={5} dataKey="value">
+                      {riskData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={index % 2 === 0 ? 'black' : '#e5e5e5'} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
             <div className="grid gap-6">
               {sampleScenarios.map((scenario, idx) => (
                 <div key={idx} className="bg-black text-white p-10 shadow-[12px_12px_0px_0px_rgba(0,0,0,0.1)] group">

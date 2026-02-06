@@ -1,9 +1,15 @@
 'use client';
 
-import { Mic2, Headphones, Activity, ArrowLeft, Volume2, Info, HeadphonesIcon, PlayCircle } from 'lucide-react';
+import { Mic2, Headphones, Activity, ArrowLeft, Volume2, Info, HeadphonesIcon, PlayCircle, BarChart } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { AreaChart, Area, ResponsiveContainer } from 'recharts';
+
+const spectralData = Array.from({ length: 40 }, (_, i) => ({
+  time: i,
+  freq: Math.random() * 100 + (Math.sin(i / 5) * 50 + 50),
+}));
 
 export default function NarrativeFirstPage() {
   return (
@@ -23,7 +29,6 @@ export default function NarrativeFirstPage() {
         </div>
 
         <div className="grid gap-8 md:gap-12">
-          {/* Overview */}
           <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
             <CardHeader className="border-b-2 border-black pb-6 md:pb-8">
               <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -35,8 +40,7 @@ export default function NarrativeFirstPage() {
             <CardContent className="pt-8 md:pt-10 space-y-8">
               <div className="prose prose-neutral max-w-none">
                 <p className="text-lg font-medium leading-relaxed">
-                  The C-suite doesn't need more spreadsheets. They need the story behind the data. <span className="font-black italic underline ml-1">Narrative-First</span> converts massive operational datasets into a 2-minute daily audio briefing. 
-                  Using proprietary TTS and sentiment analysis, we deliver the most critical business events directly to your ears, ensuring you are never surprised by a metric.
+                  The C-suite doesn't need more spreadsheets. They need the story behind the data. <span className="font-black italic underline ml-1">Narrative-First</span> converts massive operational datasets into a 2-minute daily audio briefing.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-6 border-t border-black/10 pt-8">
@@ -52,7 +56,6 @@ export default function NarrativeFirstPage() {
             </CardContent>
           </Card>
 
-          {/* Sample Output */}
           <div className="animate-reveal pb-20">
             <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-black/40 mb-8">Briefing Preview</h2>
             <Card className="bg-black text-white rounded-none p-8 md:p-12 relative overflow-hidden">
@@ -68,20 +71,18 @@ export default function NarrativeFirstPage() {
                 </div>
                 
                 <div className="w-full space-y-6 md:space-y-8">
-                  <div className="flex justify-center gap-1 md:gap-1.5 items-end h-10 md:h-12">
-                    {[1, 0.4, 0.7, 1, 0.5, 0.9, 0.3, 0.8, 0.6, 1, 0.4, 0.7, 0.3].map((h, i) => (
-                      <div 
-                        key={i} 
-                        className="w-1 md:w-1.5 bg-white/30 rounded-full animate-pulse" 
-                        style={{ height: `${h * 100}%`, animationDelay: `${i * 150}ms` }} 
-                      />
-                    ))}
+                  <div className="h-24 md:h-32 w-full opacity-40">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <AreaChart data={spectralData}>
+                        <Area type="monotone" dataKey="freq" stroke="#ffffff" fill="white" fillOpacity={0.1} />
+                      </AreaChart>
+                    </ResponsiveContainer>
                   </div>
                   
                   <div className="bg-white/10 p-6 border border-white/20 flex flex-col items-center gap-6">
                     <div className="text-[10px] font-black uppercase tracking-widest text-white/60">Script Blueprint</div>
                     <p className="text-sm font-mono text-white/80 leading-relaxed max-w-lg">
-                      "Good morning. Today's golden signal is a 12% surge in mid-market retention following the Tier 2 loyalty rollout. Conversely, logistics churn in Warehouse B is trending high. We've injected an action into the Ops-Slack to resolve the inventory skew..."
+                      "Good morning. Today's golden signal is a 12% surge in mid-market retention following the Tier 2 loyalty rollout. Logistics churn in Warehouse B is trending high..."
                     </p>
                     <div className="flex items-center gap-4 pt-4">
                       <div className="flex items-center gap-2 opacity-50">

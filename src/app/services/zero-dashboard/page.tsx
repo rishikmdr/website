@@ -1,9 +1,17 @@
 'use client';
 
-import { Zap, Bell, Send, Slack, ClipboardList, ArrowLeft, Info, ListChecks } from 'lucide-react';
+import { Zap, Bell, Send, Slack, ClipboardList, ArrowLeft, Info, ListChecks, Activity } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis } from 'recharts';
+
+const latencyData = [
+  { label: 'Dashboard', value: 45 },
+  { label: 'Meeting', value: 120 },
+  { label: 'Email', value: 60 },
+  { label: 'Quasar Injection', value: 2 },
+];
 
 export default function ZeroDashboardPage() {
   return (
@@ -25,7 +33,6 @@ export default function ZeroDashboardPage() {
         </div>
 
         <div className="grid gap-12">
-          {/* Overview */}
           <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
             <CardHeader className="border-b-2 border-black pb-8">
               <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -56,20 +63,32 @@ export default function ZeroDashboardPage() {
             </CardContent>
           </Card>
 
-          {/* Sample */}
           <div className="space-y-8 animate-reveal pb-20">
             <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-black/40">Example Action Payload</h2>
             
             <div className="bg-black text-white p-12 shadow-2xl border-l-[16px] border-white/20">
-              <div className="flex items-start gap-8 mb-12">
-                <div className="bg-white/10 p-4 rounded-none border border-white/20">
-                  <Slack className="h-8 w-8 text-white" />
-                </div>
-                <div className="space-y-4">
-                  <div className="text-[10px] font-black uppercase tracking-widest opacity-40">Direct Injection (Slack Ops-Channel)</div>
+              <div className="flex flex-col md:flex-row items-start gap-12 mb-12">
+                <div className="flex-1 space-y-8">
+                  <div className="flex items-center gap-4">
+                    <div className="bg-white/10 p-4 rounded-none border border-white/20">
+                      <Slack className="h-8 w-8 text-white" />
+                    </div>
+                    <div className="text-[10px] font-black uppercase tracking-widest opacity-40">Direct Injection (Slack Ops-Channel)</div>
+                  </div>
                   <div className="text-3xl font-black italic uppercase tracking-tighter leading-none">
                     "@Logistics-Team: Warehouse B inventory skew detected. Automated transfer of 500 units SKU-A initiated. Confirm reception in Jira-402."
                   </div>
+                </div>
+                <div className="w-full md:w-64 h-48 bg-white/5 border border-white/10 p-6 flex flex-col justify-center">
+                  <div className="text-[8px] font-black uppercase tracking-widest mb-4 opacity-40 text-center">Action Latency reduction (Minutes)</div>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={latencyData} layout="vertical">
+                      <XAxis type="number" hide />
+                      <YAxis dataKey="label" type="category" hide />
+                      <Bar dataKey="value" fill="white" />
+                    </BarChart>
+                  </ResponsiveContainer>
+                  <div className="mt-4 text-[10px] font-black uppercase text-center text-white/60">98% Faster Execution</div>
                 </div>
               </div>
 
@@ -77,7 +96,7 @@ export default function ZeroDashboardPage() {
                 <div>
                   <div className="text-[10px] font-black uppercase tracking-widest opacity-40 mb-4">Strategic Reasoning</div>
                   <p className="text-lg font-medium italic opacity-80 leading-relaxed uppercase">
-                    Cross-referencing real-time traffic with inventory levels identified a 40% probability of stock-out in the next 12 hours. Prevention protocol bypassed the dashboard to trigger manual confirmation.
+                    Cross-referencing real-time traffic with inventory levels identified a 40% probability of stock-out in the next 12 hours.
                   </p>
                 </div>
                 <div className="bg-white/5 p-6 border border-white/10 space-y-4">

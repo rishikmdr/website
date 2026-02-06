@@ -1,9 +1,19 @@
 'use client';
 
-import { Archive, Coins, Search, History, Lightbulb, ArrowLeft, Database, FileText, TrendingUp } from 'lucide-react';
+import { Archive, Coins, Search, History, Lightbulb, ArrowLeft, Database, FileText, TrendingUp, BarChart2 } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
+
+const recoveryData = [
+  { month: 'M1', value: 10 },
+  { month: 'M2', value: 25 },
+  { month: 'M3', value: 45 },
+  { month: 'M4', value: 30 },
+  { month: 'M5', value: 85 },
+  { month: 'M6', value: 120 },
+];
 
 export default function RevenueArchaeologistPage() {
   return (
@@ -25,7 +35,6 @@ export default function RevenueArchaeologistPage() {
         </div>
 
         <div className="grid gap-12">
-          {/* Overview */}
           <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
             <CardHeader className="border-b-2 border-black pb-8">
               <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -38,7 +47,7 @@ export default function RevenueArchaeologistPage() {
               <div className="prose prose-neutral max-w-none">
                 <p className="text-lg font-medium leading-relaxed">
                   Legacy systems are often considered liabilities. <span className="font-black italic underline ml-1">We see them as unmined quarries.</span> 
-                  The Revenue Archaeologist protocol uses proprietary deep-search models to scan historical logs, deprecated billing databases, and abandoned telemetry streams to find patterns of unclaimed revenue, billing errors, or forgotten subscription cycles.
+                  The Revenue Archaeologist protocol uses proprietary deep-search models to scan historical logs, deprecated billing databases, and abandoned telemetry streams to find patterns of unclaimed revenue.
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 gap-8 border-t border-black/10 pt-8">
@@ -54,7 +63,6 @@ export default function RevenueArchaeologistPage() {
             </CardContent>
           </Card>
 
-          {/* Sample */}
           <div className="space-y-10 animate-reveal pb-20">
             <h2 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3">
               <Coins className="h-8 w-8 text-black" />
@@ -62,15 +70,25 @@ export default function RevenueArchaeologistPage() {
             </h2>
             <div className="bg-black text-white p-12 shadow-2xl relative overflow-hidden group">
               <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
-                <Lightbulb size={200} />
+                <BarChart2 size={200} />
               </div>
               <div className="relative z-10 space-y-12">
-                <div>
-                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.5em] text-white/40 mb-6">
-                    <Search size={12} /> Dataset: Deprecated Payment Logs (2018-2021)
+                <div className="flex flex-col md:flex-row gap-12">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.5em] text-white/40 mb-6">
+                      <Search size={12} /> Dataset: Deprecated Payment Logs (2018-2021)
+                    </div>
+                    <div className="prose prose-invert max-w-none text-white text-2xl font-bold leading-tight italic uppercase">
+                      "Identified $1.4M in dormant recurring revenue credits from 12,000 'Zombie' accounts. Reconciliation protocol is now active."
+                    </div>
                   </div>
-                  <div className="prose prose-invert max-w-none text-white text-2xl font-bold leading-tight italic uppercase">
-                    "Identified $1.4M in dormant recurring revenue credits from 12,000 'Zombie' accounts. These accounts were never properly reconciled after the 2019 billing system migration. Reconciliation protocol is now active."
+                  <div className="w-full md:w-72 h-40 bg-white/5 border border-white/10 p-4">
+                    <div className="text-[8px] font-black uppercase tracking-widest mb-4 opacity-40 text-center">Extraction Velocity (Cumulative USD)</div>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart data={recoveryData}>
+                        <Line type="stepAfter" dataKey="value" stroke="white" strokeWidth={2} dot={false} />
+                      </LineChart>
+                    </ResponsiveContainer>
                   </div>
                 </div>
 

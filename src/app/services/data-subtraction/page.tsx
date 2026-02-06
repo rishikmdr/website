@@ -1,9 +1,17 @@
 'use client';
 
-import { Eraser, Target, Sparkles, CheckCircle2, ArrowLeft, FileText, BarChart3 } from 'lucide-react';
+import { Eraser, Target, CheckCircle2, ArrowLeft, FileText, BarChart3, TrendingDown } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
+
+const chartData = [
+  { name: 'Global', value: 85, noise: 90 },
+  { name: 'APAC', value: 12, noise: 92 },
+  { name: 'EMEA', value: 78, noise: 88 },
+  { name: 'AMER', value: 92, noise: 95 },
+];
 
 export default function DataSubtractionPage() {
   return (
@@ -25,7 +33,6 @@ export default function DataSubtractionPage() {
         </div>
 
         <div className="grid gap-12">
-          {/* Overview Box */}
           <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
             <CardHeader className="border-b-2 border-black pb-8">
               <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
@@ -54,21 +61,33 @@ export default function DataSubtractionPage() {
             </CardContent>
           </Card>
 
-          {/* Sample Section */}
           <div className="space-y-10 animate-reveal pb-20">
             <h2 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3">
               <CheckCircle2 className="h-8 w-8 text-black" />
               Protocol Output Sample
             </h2>
-            <div className="grid gap-1 bg-black border border-black shadow-2xl">
+            <div className="grid gap-px bg-black border border-black shadow-2xl">
               <div className="bg-white p-10">
-                <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] mb-6 text-black/40">
-                  <FileText size={12} /> Input Context: Q3 Global Sales Database (1.2TB)
+                <div className="flex flex-col md:flex-row justify-between gap-8">
+                  <div className="flex-1 space-y-6">
+                    <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-black/40">
+                      <FileText size={12} /> Input Context: APAC Mobile Conversion Analysis
+                    </div>
+                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-black/40">Executive Summary</div>
+                    <p className="text-xl font-bold leading-tight italic uppercase">
+                      "Isolated critical checkout friction in the APAC mobile flow. While overall traffic is up 14%, conversion dropped 8% due to a legacy API timeout."
+                    </p>
+                  </div>
+                  <div className="w-full md:w-64 h-48 border border-black/10 p-4">
+                    <div className="text-[8px] font-black uppercase tracking-widest mb-4 opacity-40 text-center">Conversion Divergence (Signals Isolated)</div>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={chartData}>
+                        <Bar dataKey="value" fill="black" />
+                        <Bar dataKey="noise" fill="#e5e5e5" />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </div>
                 </div>
-                <div className="text-[10px] font-black uppercase tracking-[0.2em] mb-4 text-black/40">Executive Summary</div>
-                <p className="text-xl font-bold leading-tight italic uppercase">
-                  "Isolated critical checkout friction in the APAC mobile flow. While overall traffic is up 14%, conversion dropped 8% due to a legacy API timeout in the regional payment gateway. This single signal accounts for $420k/week in lost potential revenue."
-                </p>
               </div>
               
               <div className="grid md:grid-cols-2 gap-px">
@@ -81,9 +100,12 @@ export default function DataSubtractionPage() {
                   </ul>
                 </div>
                 <div className="bg-white p-10 flex flex-col justify-between">
-                  <div>
-                    <div className="text-[10px] font-black uppercase tracking-[0.2em] mb-6 text-black/40">Strategic Impact</div>
+                  <div className="space-y-4">
+                    <div className="text-[10px] font-black uppercase tracking-[0.2em] text-black/40">Strategic Impact</div>
                     <p className="text-2xl font-black tracking-tight italic uppercase">+$1.6M / Monthly Revenue Recovery</p>
+                    <div className="flex items-center gap-2 text-[10px] font-bold uppercase text-red-600">
+                      <TrendingDown size={12} /> Friction Event Isolated
+                    </div>
                   </div>
                   <BarChart3 className="h-12 w-12 opacity-10 self-end" />
                 </div>

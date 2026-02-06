@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Zap } from 'lucide-react';
 
@@ -13,6 +14,7 @@ export default function Navigation() {
         </Link>
         <div className="flex gap-8 items-center">
           <Link href="/" className="text-xs font-black uppercase tracking-widest hover:line-through transition-all">Home</Link>
+          <Link href="/contact" className="text-xs font-black uppercase tracking-widest hover:line-through transition-all">Contact</Link>
           <Link 
             href="/services/narrative-first" 
             className="bg-black text-white px-6 py-3 text-xs font-black uppercase tracking-widest hover:bg-black/80 transition-all active:scale-95"

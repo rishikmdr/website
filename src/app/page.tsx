@@ -11,7 +11,8 @@ import {
   Target,
   Database,
   BarChart3,
-  ChevronRight
+  ChevronRight,
+  User
 } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
@@ -55,8 +56,15 @@ const USPs = [
   }
 ];
 
+const team = [
+  { name: "Julian Vane", role: "Strategic Lead", imageId: "team-1" },
+  { name: "Sloane Cross", role: "Engineering VP", imageId: "team-2" },
+  { name: "Marcus Thorne", role: "Operations Head", imageId: "team-3" },
+];
+
 export default function Home() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-bg');
+  const protocolImage = PlaceHolderImages.find(img => img.id === 'protocol-end');
 
   return (
     <div className="min-h-screen flex flex-col font-body selection:bg-black selection:text-white">
@@ -64,7 +72,6 @@ export default function Home() {
       
       {/* Hero Section */}
       <section className="relative min-h-[95vh] flex items-center justify-center px-4 sm:px-8 border-b bg-black overflow-hidden">
-        {/* Hero Background Image */}
         {heroImage && (
           <div className="absolute inset-0 opacity-40 grayscale pointer-events-none">
             <Image 
@@ -106,7 +113,6 @@ export default function Home() {
           </div>
         </div>
         
-        {/* Scroll Indicator */}
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30 animate-pulse">
           <div className="text-[10px] font-black uppercase tracking-[0.5em] text-white">Scroll</div>
           <div className="w-px h-12 bg-white" />
@@ -143,6 +149,53 @@ export default function Home() {
               </div>
             </Link>
           ))}
+          {/* Filling the final grid space with an image */}
+          <div className="relative bg-black min-h-[300px]">
+            {protocolImage && (
+              <Image 
+                src={protocolImage.imageUrl} 
+                alt={protocolImage.description}
+                fill
+                className="object-cover grayscale opacity-50"
+                data-ai-hint={protocolImage.imageHint}
+              />
+            )}
+            <div className="absolute inset-0 flex items-center justify-center">
+               <div className="text-[10px] font-black uppercase tracking-[1em] text-white/40">Certainty</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section className="py-32 px-4 sm:px-8 border-t bg-white">
+        <div className="container mx-auto">
+          <div className="mb-20 space-y-4">
+            <div className="text-[10px] font-black uppercase tracking-[0.5em] text-black/40">Human Capital</div>
+            <h2 className="text-5xl md:text-7xl font-black uppercase tracking-tighter italic">The Architects</h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-black border border-black">
+            {team.map((member) => {
+              const img = PlaceHolderImages.find(i => i.id === member.imageId);
+              return (
+                <div key={member.name} className="group relative bg-white aspect-[4/5] overflow-hidden">
+                  {img && (
+                    <Image 
+                      src={img.imageUrl} 
+                      alt={member.name}
+                      fill
+                      className="object-cover grayscale hover:scale-110 transition-transform duration-1000"
+                      data-ai-hint={img.imageHint}
+                    />
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 p-8 bg-gradient-to-t from-black to-transparent text-white translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+                    <div className="text-xl font-black uppercase italic">{member.name}</div>
+                    <div className="text-[10px] font-black uppercase tracking-widest opacity-60">{member.role}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -208,8 +261,9 @@ export default function Home() {
         <div className="container mx-auto px-4 text-center space-y-8">
           <div className="text-6xl font-black tracking-tighter uppercase italic">Quasar</div>
           <p className="text-muted-foreground text-[10px] font-black uppercase tracking-[0.8em]">Minimalist. Precise. Certain.</p>
-          <div className="pt-16 text-[10px] font-bold text-muted-foreground/30 uppercase tracking-[0.3em]">
-            © 2024 Quasar Analytics. Outcomes Over Dashboards.
+          <div className="pt-16 flex justify-center gap-8 text-[10px] font-bold text-muted-foreground/50 uppercase tracking-[0.3em]">
+            <Link href="/contact" className="hover:text-black">Contact</Link>
+            <span>© 2024 Quasar Analytics</span>
           </div>
         </div>
       </footer>

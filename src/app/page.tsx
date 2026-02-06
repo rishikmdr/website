@@ -1,4 +1,3 @@
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { 
@@ -96,7 +95,7 @@ export default function Home() {
           
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center pt-4 md:pt-8 px-8">
             <Button size="lg" className="h-14 md:h-16 px-8 md:px-12 rounded-none text-base md:text-lg font-bold tracking-tight bg-white text-black hover:bg-white/90 hover:scale-105 transition-all shadow-[8px_8px_0px_0px_rgba(255,255,255,0.2)]" asChild>
-              <Link href="/services/narrative-first">Get Briefed</Link>
+              <Link href="/services">Get Briefed</Link>
             </Button>
             <Button size="lg" className="h-14 md:h-16 px-8 md:px-12 rounded-none bg-transparent border-2 border-white text-white text-base md:text-lg font-bold tracking-tight hover:bg-white hover:text-black transition-all" asChild>
               <Link href="#services">Our Protocol</Link>
@@ -136,7 +135,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="mt-8 flex items-center text-[10px] font-black uppercase tracking-[0.3em] group-hover:gap-6 transition-all">
-                Execute Protocol <ArrowRight className="ml-2 h-4 w-4" />
+                Read More <ArrowRight className="ml-2 h-4 w-4" />
               </div>
             </Link>
           ))}
@@ -237,8 +236,8 @@ export default function Home() {
                   <div className="text-lg md:text-2xl font-black tracking-tighter leading-tight italic uppercase">
                     "Legacy archive scan identifies $2.4M in dormant recurring revenue. Reconciliation protocol recommended."
                   </div>
-                  <Button className="mt-6 md:mt-8 h-10 md:h-12 rounded-none bg-black text-white font-black uppercase text-[10px] tracking-widest w-full hover:bg-black/90 transition-all">
-                    Apply Action <ChevronRight size={14} className="ml-2" />
+                  <Button className="mt-6 md:mt-8 h-10 md:h-12 rounded-none bg-black text-white font-black uppercase text-[10px] tracking-widest w-full hover:bg-black/90 transition-all" asChild>
+                    <Link href="/services/revenue-archaeologist">Apply Action <ChevronRight size={14} className="ml-2" /></Link>
                   </Button>
                 </div>
               </div>

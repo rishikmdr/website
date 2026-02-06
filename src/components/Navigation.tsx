@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -44,6 +45,7 @@ export default function Navigation() {
         <button 
           className="md:hidden z-[60] p-2 hover:bg-black/5 transition-colors"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle Menu"
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -63,7 +65,7 @@ export default function Navigation() {
                 href={item.href} 
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={cn(
-                  "relative text-lg md:text-xs font-black uppercase tracking-widest group transition-all duration-300 animate-reveal",
+                  "relative text-2xl md:text-xs font-black uppercase tracking-widest group transition-all duration-300 animate-reveal",
                   i === 1 ? "delay-100" : ""
                 )}
               >
@@ -75,7 +77,7 @@ export default function Navigation() {
               <Link 
                 href="/admin" 
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="flex items-center gap-2 text-lg md:text-xs font-black uppercase tracking-widest group animate-reveal delay-200"
+                className="flex items-center gap-2 text-2xl md:text-xs font-black uppercase tracking-widest group animate-reveal delay-200"
               >
                 <Settings size={14} className="group-hover:rotate-90 transition-transform" /> 
                 <span className="group-hover:opacity-70">Admin</span>
@@ -86,7 +88,7 @@ export default function Navigation() {
           <Link 
             href="/contact" 
             onClick={() => setIsMobileMenuOpen(false)}
-            className="bg-black text-white px-10 py-4 md:px-8 md:py-3 text-sm md:text-xs font-black uppercase tracking-widest hover:bg-black/90 transition-all active:scale-95 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 animate-reveal delay-300"
+            className="bg-black text-white px-10 py-4 md:px-8 md:py-3 text-sm md:text-xs font-black uppercase tracking-widest hover:bg-black/90 transition-all active:scale-95 shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.2)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 animate-reveal delay-300 mt-4 md:mt-0"
           >
             Contact
           </Link>

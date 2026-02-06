@@ -2,14 +2,14 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { useFirestore, useCollection, useAuth, useUser } from '@/firebase';
-import { collection, doc, deleteDoc, setDoc, serverTimestamp } from 'firebase/firestore';
+import { useFirestore, useCollection, useUser } from '@/firebase';
+import { collection, doc, deleteDoc, setDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Loader2, Plus, Trash2, Image as ImageIcon, Lock } from 'lucide-react';
+import { Trash2, Image as ImageIcon, Lock, Plus } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 
 export default function AdminCMSPage() {
@@ -51,8 +51,8 @@ export default function AdminCMSPage() {
 
   if (!user) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-white p-8 space-y-8">
-        <Lock size={48} className="animate-pulse" />
+      <div className="min-h-screen flex flex-col items-center justify-center bg-white p-8 space-y-8 text-center">
+        <Lock size={48} className="animate-pulse mx-auto" />
         <h1 className="text-4xl font-black uppercase italic tracking-tighter">Access Restricted</h1>
         <p className="text-muted-foreground font-medium">Please authenticate to access the CMS portal.</p>
         <Button variant="outline" className="rounded-none border-black font-black uppercase tracking-widest h-14 px-12" onClick={() => window.location.href = '/'}>
@@ -65,17 +65,17 @@ export default function AdminCMSPage() {
   return (
     <div className="min-h-screen bg-white font-body selection:bg-black selection:text-white">
       <Navigation />
-      <main className="container mx-auto px-6 py-20 max-w-6xl animate-reveal">
+      <main className="container mx-auto px-6 py-12 md:py-20 max-w-6xl animate-reveal">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div className="space-y-4">
             <div className="bg-black w-12 h-12 flex items-center justify-center">
               <ImageIcon className="h-6 w-6 text-white" />
             </div>
-            <h1 className="text-6xl font-black tracking-tighter uppercase italic">CMS Core</h1>
+            <h1 className="text-5xl md:text-6xl font-black tracking-tighter uppercase italic leading-none">CMS Core</h1>
             <p className="text-muted-foreground text-lg font-medium">Protocol Metadata & Asset Management</p>
           </div>
           <Button 
-            className="rounded-none h-14 px-8 bg-black text-white font-black uppercase tracking-widest hover:scale-105 transition-transform"
+            className="rounded-none h-14 px-8 bg-black text-white font-black uppercase tracking-widest hover:scale-105 transition-transform w-full md:w-auto"
             onClick={() => setIsAdding(!isAdding)}
           >
             {isAdding ? 'Cancel' : <><Plus className="mr-2 h-5 w-5" /> New Asset</>}
@@ -136,8 +136,8 @@ export default function AdminCMSPage() {
           </Card>
         )}
 
-        <div className="border-2 border-black">
-          <Table>
+        <div className="border-2 border-black overflow-x-auto">
+          <Table className="min-w-[600px]">
             <TableHeader className="bg-black text-white">
               <TableRow className="border-b-0 hover:bg-black">
                 <TableHead className="font-black uppercase text-[10px] tracking-[0.2em] text-white">Preview</TableHead>

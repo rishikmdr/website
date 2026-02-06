@@ -85,7 +85,7 @@ export default function Home() {
         )}
         
         <div className="container relative z-10 mx-auto max-w-5xl text-center space-y-8 md:space-y-12 animate-reveal">
-          <h1 className="text-5xl sm:text-7xl md:text-[10rem] font-black text-white tracking-tighter leading-[0.85] md:leading-[0.8] uppercase italic break-words">
+          <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-[10rem] font-black text-white tracking-tighter leading-[0.85] md:leading-[0.8] uppercase italic break-words">
             Subtract<br className="hidden sm:block" />The Noise.
           </h1>
           
@@ -95,10 +95,10 @@ export default function Home() {
           
           <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center pt-4 md:pt-8 px-8">
             <Button size="lg" className="h-14 md:h-16 px-8 md:px-12 rounded-none text-base md:text-lg font-bold tracking-tight bg-white text-black hover:bg-white/90 hover:scale-105 transition-all shadow-[8px_8px_0px_0px_rgba(255,255,255,0.2)]" asChild>
-              <Link href="/services">Get Briefed</Link>
+              <Link href="/services">Our Protocols</Link>
             </Button>
             <Button size="lg" className="h-14 md:h-16 px-8 md:px-12 rounded-none bg-transparent border-2 border-white text-white text-base md:text-lg font-bold tracking-tight hover:bg-white hover:text-black transition-all" asChild>
-              <Link href="#services">Our Protocol</Link>
+              <Link href="#services">Learn More</Link>
             </Button>
           </div>
         </div>
@@ -112,8 +112,8 @@ export default function Home() {
       {/* Services Grid */}
       <section id="services" className="py-20 md:py-32 px-4 sm:px-8 container mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-black border border-black shadow-2xl overflow-hidden">
-          {/* Header Cell spanning 2 columns */}
-          <div className="bg-white p-10 sm:p-16 lg:col-span-2 flex flex-col justify-center">
+          {/* Header Cell */}
+          <div className="bg-white p-10 sm:p-16 md:col-span-2 flex flex-col justify-center">
             <h2 className="text-4xl sm:text-6xl md:text-8xl font-black tracking-tighter uppercase italic leading-[0.9] md:leading-[0.8]">
               Choose Your<br className="hidden md:block" />Protocol
             </h2>
@@ -124,7 +124,7 @@ export default function Home() {
             <Link 
               key={usp.title} 
               href={usp.href} 
-              className="group relative bg-white p-10 sm:p-12 flex flex-col justify-between hover:bg-black hover:text-white transition-all duration-700 overflow-hidden min-h-[300px]"
+              className="group relative bg-white p-10 sm:p-12 flex flex-col justify-between hover:bg-black hover:text-white transition-all duration-700 overflow-hidden min-h-[350px] md:min-h-[300px]"
             >
               <div className="absolute top-0 right-0 p-8 opacity-[0.03] group-hover:opacity-10 transition-opacity pointer-events-none">
                 <usp.icon size={120} strokeWidth={0.5} />
@@ -142,8 +142,8 @@ export default function Home() {
             </Link>
           ))}
 
-          {/* Merged Concluding Box spanning the last two columns */}
-          <div className="bg-white p-10 sm:p-16 lg:col-span-2 flex flex-col justify-center">
+          {/* Concluding Box */}
+          <div className="bg-white p-10 sm:p-16 md:col-span-2 flex flex-col justify-center">
             <p className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tighter uppercase italic leading-[0.9] md:leading-[0.8]">
               Precision engineering for executive decision making. Stop managing Big Data; start using it.
             </p>

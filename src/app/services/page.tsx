@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -7,12 +8,10 @@ import {
   Archive, 
   ShieldAlert, 
   Mic2, 
-  ArrowRight,
   ChevronRight,
   Info
 } from 'lucide-react';
 import Navigation from '@/components/Navigation';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 const protocols = [
   {
@@ -56,13 +55,13 @@ export default function ServicesDirectoryPage() {
   return (
     <div className="min-h-screen bg-white font-body selection:bg-black selection:text-white">
       <Navigation />
-      <main className="container mx-auto px-6 py-20 max-w-6xl animate-reveal">
-        <div className="mb-20 space-y-6">
+      <main className="container mx-auto px-6 py-12 md:py-20 max-w-6xl animate-reveal">
+        <div className="mb-12 md:mb-20 space-y-6">
           <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-[0.5em] text-black/40">
             <Info size={14} /> Operations Protocol Index
           </div>
-          <h1 className="text-6xl md:text-8xl font-black tracking-tighter uppercase italic leading-[0.9]">Protocols &<br />Solutions</h1>
-          <p className="text-muted-foreground text-xl md:text-2xl font-medium max-w-2xl">
+          <h1 className="text-5xl md:text-8xl font-black tracking-tighter uppercase italic leading-[0.9]">Protocols &<br />Solutions</h1>
+          <p className="text-muted-foreground text-lg md:text-2xl font-medium max-w-2xl">
             Select a protocol to view deep-dive technical blueprints and output samples.
           </p>
         </div>
@@ -75,27 +74,27 @@ export default function ServicesDirectoryPage() {
               className="group bg-white p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 hover:bg-black hover:text-white transition-all duration-500 animate-reveal"
               style={{ animationDelay: `${idx * 100}ms` }}
             >
-              <div className="flex gap-8 md:gap-12 items-start md:items-center flex-1">
+              <div className="flex flex-col md:flex-row gap-6 md:gap-12 items-start md:items-center flex-1">
                 <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center border-2 border-black group-hover:border-white transition-colors shrink-0">
                   <protocol.icon className="h-8 w-8 md:h-10 md:w-10" />
                 </div>
                 <div className="space-y-2 md:space-y-3">
                   <div className="text-[10px] font-black uppercase tracking-[0.3em] opacity-40 group-hover:opacity-100">{protocol.pitch}</div>
                   <h2 className="text-3xl md:text-4xl font-black uppercase italic tracking-tight">{protocol.title}</h2>
-                  <p className="text-muted-foreground group-hover:text-white/60 text-base md:text-lg max-w-xl">
+                  <p className="text-muted-foreground group-hover:text-white/60 text-base md:text-lg max-w-xl leading-snug">
                     {protocol.description}
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.3em] opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-500">
+              <div className="flex items-center gap-4 text-[10px] font-black uppercase tracking-[0.3em] opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-500 whitespace-nowrap">
                 Inspect Blueprint <ChevronRight size={16} />
               </div>
             </Link>
           ))}
         </div>
 
-        <footer className="mt-32 py-20 border-t border-black/5 text-center">
-          <div className="text-[10px] font-black uppercase tracking-[0.8em] opacity-20 italic">
+        <footer className="mt-20 md:mt-32 py-12 md:py-20 border-t border-black/5 text-center">
+          <div className="text-[10px] font-black uppercase tracking-[0.4em] md:tracking-[0.8em] opacity-20 italic px-4">
             Quasar: Minimalist. Precise. Certain.
           </div>
         </footer>

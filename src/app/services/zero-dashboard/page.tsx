@@ -1,6 +1,6 @@
 'use client';
 
-import { Zap, Bell, Send, Slack, ClipboardList, ArrowLeft, Info, ListChecks, Activity } from 'lucide-react';
+import { Zap, Send, Slack, ArrowLeft, Info, Activity } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -46,6 +46,9 @@ export default function ZeroDashboardPage() {
                 <p className="text-lg font-medium leading-relaxed">
                   Dashboards require attention, analysis, and meetings. <span className="font-black italic underline ml-1">Attention is your most expensive resource.</span> 
                   Zero-Dashboard bypasses the visualization layer. We connect directly to your telemetry and inject specific, pre-formatted actions into your existing workflow tools like Slack, Jira, and Linear.
+                </p>
+                <p className="text-base text-muted-foreground leading-relaxed mt-4">
+                  Traditional BI tools assume someone is watching the screen. Our Injection Protocol assumes your team is busy executing. By automating the transition from "insight" to "action," we reduce the decision-to-execution latency from hours to seconds.
                 </p>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-6 border-t border-black/10 pt-8">

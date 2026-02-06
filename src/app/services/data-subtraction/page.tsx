@@ -4,7 +4,7 @@ import { Eraser, Target, CheckCircle2, ArrowLeft, FileText, BarChart3, TrendingD
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 
 const chartData = [
   { name: 'Global', value: 85, noise: 90 },
@@ -46,6 +46,9 @@ export default function DataSubtractionPage() {
                 <p className="text-lg font-medium leading-relaxed">
                   Established enterprises are drowning in "Dark Data"—unstructured, redundant, and irrelevant telemetry that masks true operational risks. 
                   <span className="font-black italic underline ml-1">Quasar does not add more charts.</span> We apply a subtraction engine that filters 90% of the noise, isolating the 10% of data that directly correlates to profit and scale.
+                </p>
+                <p className="text-base text-muted-foreground leading-relaxed mt-4">
+                  By treating data as a liability rather than an asset, we identify the exact metrics that drive executive outcomes. This protocol eliminates dashboard fatigue and ensures your elite teams are focused only on the "Golden Signals" that define market leadership.
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 gap-8 border-t border-black/10 pt-8">

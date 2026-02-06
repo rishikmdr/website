@@ -1,10 +1,10 @@
 'use client';
 
-import { Archive, Coins, Search, History, Lightbulb, ArrowLeft, Database, FileText, TrendingUp, BarChart2 } from 'lucide-react';
+import { Archive, Coins, Search, ArrowLeft, Database, FileText, TrendingUp, BarChart2 } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts';
+import { LineChart, Line, ResponsiveContainer } from 'recharts';
 
 const recoveryData = [
   { month: 'M1', value: 10 },
@@ -48,6 +48,9 @@ export default function RevenueArchaeologistPage() {
                 <p className="text-lg font-medium leading-relaxed">
                   Legacy systems are often considered liabilities. <span className="font-black italic underline ml-1">We see them as unmined quarries.</span> 
                   The Revenue Archaeologist protocol uses proprietary deep-search models to scan historical logs, deprecated billing databases, and abandoned telemetry streams to find patterns of unclaimed revenue.
+                </p>
+                <p className="text-base text-muted-foreground leading-relaxed mt-4">
+                  For established enterprises, millions of dollars are often lost in "Zombie" accounts, double-billing discrepancies, or unfulfilled service credits that live in retired infrastructure. Our archaeology engine digs deep into the data bedrock to recover this capital without disrupting current operations.
                 </p>
               </div>
               <div className="grid sm:grid-cols-2 gap-8 border-t border-black/10 pt-8">

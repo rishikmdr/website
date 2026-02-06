@@ -1,6 +1,6 @@
 'use client';
 
-import { Mic2, Headphones, Activity, ArrowLeft, Volume2, Info, HeadphonesIcon, PlayCircle, BarChart } from 'lucide-react';
+import { Mic2, Headphones, Activity, ArrowLeft, Volume2, Info } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -41,6 +41,9 @@ export default function NarrativeFirstPage() {
               <div className="prose prose-neutral max-w-none">
                 <p className="text-lg font-medium leading-relaxed">
                   The C-suite doesn't need more spreadsheets. They need the story behind the data. <span className="font-black italic underline ml-1">Narrative-First</span> converts massive operational datasets into a 2-minute daily audio briefing.
+                </p>
+                <p className="text-base text-muted-foreground leading-relaxed mt-4">
+                  Our Narrative Engine prioritizes outliers and strategic shifts, synthesizing them into a natural-language script that is then converted to high-fidelity audio. This ensures executive alignment across global leadership teams without the need for synchronized meetings.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-6 border-t border-black/10 pt-8">

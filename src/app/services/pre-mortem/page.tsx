@@ -1,10 +1,10 @@
 'use client';
 
-import { ShieldAlert, AlertTriangle, ListChecks, HelpCircle, Activity, ArrowLeft, Zap, Target, Radar } from 'lucide-react';
+import { ShieldAlert, AlertTriangle, ListChecks, ArrowLeft, Target } from 'lucide-react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 
 const riskData = [
   { name: 'Market', value: 40 },
@@ -59,6 +59,9 @@ export default function PreMortemPage() {
                 <p className="text-lg font-medium leading-relaxed">
                   Most projects fail not from technical incompetence, but from unexamined assumptions. <span className="font-black italic underline ml-1">The Pre-Mortem Protocol</span> assumes the project has already failed. 
                   We work backward to identify every possible cause and develop defensive mitigation strategies.
+                </p>
+                <p className="text-base text-muted-foreground leading-relaxed mt-4">
+                  By running thousands of disaster scenarios—ranging from market saturation to regional infrastructure collapse—we identify the "blind spots" in your strategic planning. This process yields a robust immunity to market shocks and ensures project success is engineered, not guessed.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-6 border-t border-black/10 pt-8">

@@ -1,8 +1,8 @@
-
 'use client';
 
 import { useState } from 'react';
-import { Archive, Loader2, Coins, Search, History, Lightbulb } from 'lucide-react';
+import { Archive, Loader2, Coins, Search, History, Lightbulb, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -32,43 +32,47 @@ export default function RevenueArchaeologistPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 font-body">
+    <div className="min-h-screen bg-white font-body selection:bg-black selection:text-white">
       <Navigation />
-      <main className="container mx-auto px-4 py-12 max-w-4xl">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="bg-amber-600 p-3 rounded-2xl">
-            <Archive className="h-8 w-8 text-white" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900 font-headline">Revenue Archaeologist</h1>
-            <p className="text-muted-foreground">Mining the past for lost revenue.</p>
+      <main className="container mx-auto px-4 py-20 max-w-4xl animate-reveal">
+        <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest mb-12 hover:line-through">
+          <ArrowLeft size={14} /> Back to Hub
+        </Link>
+        
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="space-y-4">
+            <div className="bg-black w-12 h-12 flex items-center justify-center">
+              <Archive className="h-6 w-6 text-white" />
+            </div>
+            <h1 className="text-6xl font-black tracking-tighter uppercase italic">Archaeologist</h1>
+            <p className="text-muted-foreground text-lg font-medium">Mining the past for lost value. Excavate. Extract. Enrich.</p>
           </div>
         </div>
 
-        <div className="grid gap-8">
-          <Card className="border-none shadow-lg">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <History className="h-5 w-5 text-amber-600" />
+        <div className="grid gap-12">
+          <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+            <CardHeader className="border-b-2 border-black pb-8">
+              <CardTitle className="text-xl font-black uppercase tracking-tight flex items-center gap-3">
+                <History className="h-5 w-5" />
                 Describe Legacy Archive
               </CardTitle>
-              <CardDescription>Tell us about the "Dark Data" sitting in your servers. Customer logs from 2015? Old CRM exports? Expired contract tables?</CardDescription>
+              <CardDescription className="text-black/60 font-medium">Define the parameters of your dark data archives.</CardDescription>
             </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="space-y-2">
-                  <Label htmlFor="datasetDescription">Dataset Content & Context</Label>
+            <CardContent className="pt-10">
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="space-y-3">
+                  <Label htmlFor="datasetDescription" className="text-[10px] font-black uppercase tracking-widest">Dataset Content & Context</Label>
                   <Textarea 
                     id="datasetDescription" 
                     name="datasetDescription" 
-                    className="min-h-[200px]" 
-                    placeholder="e.g., We have 4TB of raw JSON server logs from our legacy e-commerce platform between 2014 and 2019. It includes transaction attempts, failed discount codes, and abandoned cart events..." 
+                    className="min-h-[250px] rounded-none border-black p-6 text-sm font-medium" 
+                    placeholder="e.g., 4TB of raw JSON server logs from 2014-2019. Transaction attempts, abandoned carts, failed discount codes..." 
                     required 
                   />
                 </div>
-                <Button type="submit" className="w-full bg-amber-600 hover:bg-amber-700 py-6 text-lg" disabled={loading}>
+                <Button type="submit" className="w-full h-16 rounded-none text-lg font-black uppercase tracking-widest bg-black text-white hover:scale-[1.02] transition-transform" disabled={loading}>
                   {loading ? (
-                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Excavating Data...</>
+                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Excavating...</>
                   ) : (
                     <><Search className="mr-2 h-5 w-5" /> Start Excavation</>
                   )}
@@ -78,24 +82,25 @@ export default function RevenueArchaeologistPage() {
           </Card>
 
           {result && (
-            <div className="space-y-6 animate-in zoom-in-95 duration-500">
-              <h2 className="text-2xl font-bold text-amber-700 flex items-center gap-2">
-                <Coins className="h-6 w-6" />
-                Opportunities Discovered
+            <div className="space-y-10 animate-reveal pb-20">
+              <h2 className="text-3xl font-black uppercase tracking-tighter flex items-center gap-3">
+                <Coins className="h-8 w-8 text-black" />
+                Value Discovered
               </h2>
-              <Card className="border-none shadow-xl bg-amber-50">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 text-amber-900">
-                    <Lightbulb className="h-5 w-5 text-amber-500" />
-                    Archaeologist's Report
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="prose prose-amber max-w-none text-amber-950 leading-relaxed whitespace-pre-wrap">
+              <div className="bg-black text-white p-12 shadow-2xl relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+                  <Lightbulb size={200} />
+                </div>
+                <div className="relative z-10 space-y-8">
+                  <div className="text-[10px] font-black uppercase tracking-[0.5em] text-white/40">Excavation Report</div>
+                  <div className="prose prose-invert max-w-none text-white text-xl font-bold leading-tight italic uppercase whitespace-pre-wrap">
                     {result.revenueOpportunities}
                   </div>
-                </CardContent>
-              </Card>
+                  <div className="pt-12 border-t border-white/10 text-[10px] font-black uppercase tracking-[0.3em] opacity-30 italic">
+                    Certified Quasar Revenue Audit Protocol
+                  </div>
+                </div>
+              </div>
             </div>
           )}
         </div>

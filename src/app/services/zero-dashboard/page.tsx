@@ -1,8 +1,8 @@
-
 'use client';
 
 import { useState } from 'react';
-import { Zap, Loader2, Bell, Send, Slack, ClipboardList } from 'lucide-react';
+import { Zap, Loader2, Bell, Send, Slack, ClipboardList, ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -36,70 +36,75 @@ export default function ZeroDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 font-body">
+    <div className="min-h-screen bg-white font-body selection:bg-black selection:text-white">
       <Navigation />
-      <main className="container mx-auto px-4 py-12 max-w-4xl">
-        <div className="flex items-center gap-4 mb-8">
-          <div className="bg-blue-600 p-3 rounded-2xl shadow-lg shadow-blue-200">
-            <Zap className="h-8 w-8 text-white" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-bold text-slate-900 font-headline">Action Injection Engine</h1>
-            <p className="text-muted-foreground">Stop looking at charts. Start doing work.</p>
+      <main className="container mx-auto px-4 py-20 max-w-4xl animate-reveal">
+        <Link href="/" className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest mb-12 hover:line-through">
+          <ArrowLeft size={14} /> Back to Hub
+        </Link>
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
+          <div className="space-y-4">
+            <div className="bg-black w-12 h-12 flex items-center justify-center">
+              <Zap className="h-6 w-6 text-white" />
+            </div>
+            <h1 className="text-6xl font-black tracking-tighter uppercase italic">Injection</h1>
+            <p className="text-muted-foreground text-lg font-medium">Skip the charts. Inject actions directly into execution tools.</p>
           </div>
         </div>
 
-        <div className="grid gap-8">
-          <Card className="border-none shadow-xl bg-white overflow-hidden">
-            <div className="h-2 bg-accent w-full" />
-            <CardHeader>
-              <CardTitle className="text-xl">Workflow Context</CardTitle>
-              <CardDescription>We convert raw data into a notification for your team.</CardDescription>
+        <div className="grid gap-12">
+          <Card className="rounded-none border-2 border-black shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+            <CardHeader className="border-b-2 border-black pb-8">
+              <CardTitle className="text-xl font-black uppercase tracking-tight">Workflow Context</CardTitle>
+              <CardDescription className="text-black/60 font-medium">Define the telemetry for action generation.</CardDescription>
             </CardHeader>
-            <CardContent>
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label>Destination Tool</Label>
+            <CardContent className="pt-10">
+              <form onSubmit={handleSubmit} className="space-y-8">
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="space-y-3">
+                    <Label className="text-[10px] font-black uppercase tracking-widest">Destination Tool</Label>
                     <Select value={tool} onValueChange={(v) => setTool(v as any)}>
-                      <SelectTrigger>
+                      <SelectTrigger className="rounded-none border-black h-12">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="Slack">
-                          <div className="flex items-center gap-2"><Slack className="h-4 w-4" /> Slack</div>
+                          <div className="flex items-center gap-2 font-bold uppercase text-[10px] tracking-widest"><Slack className="h-4 w-4" /> Slack</div>
                         </SelectItem>
                         <SelectItem value="Jira">
-                          <div className="flex items-center gap-2"><ClipboardList className="h-4 w-4" /> Jira</div>
+                          <div className="flex items-center gap-2 font-bold uppercase text-[10px] tracking-widest"><ClipboardList className="h-4 w-4" /> Jira</div>
                         </SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="currentWorkflowState">Current Operations State</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="currentWorkflowState" className="text-[10px] font-black uppercase tracking-widest">Current Operations State</Label>
                   <Textarea 
                     id="currentWorkflowState" 
                     name="currentWorkflowState" 
-                    placeholder="e.g., We have 5 delivery trucks active, but 2 are reporting low efficiency..." 
+                    className="rounded-none border-black min-h-[120px] p-4 text-sm"
+                    placeholder="e.g., 5 trucks active, 2 reporting low fuel efficiency near Warehouse B..." 
                     required 
                   />
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="relevantDataset">Telemetry / Real-time Data</Label>
+                <div className="space-y-3">
+                  <Label htmlFor="relevantDataset" className="text-[10px] font-black uppercase tracking-widest">Telemetry / Real-time Data</Label>
                   <Textarea 
                     id="relevantDataset" 
                     name="relevantDataset" 
-                    placeholder="Truck #45: Speed 40mph, Fuel 15%, Location: Warehouse B..." 
+                    className="rounded-none border-black min-h-[120px] p-4 font-mono text-xs"
+                    placeholder="id: 45, spd: 40, fuel: 15%, loc: [40.7, -74.0]..." 
                     required 
                   />
                 </div>
 
-                <Button type="submit" className="w-full bg-accent text-white hover:bg-accent/90 py-6" disabled={loading}>
+                <Button type="submit" className="w-full h-16 rounded-none text-lg font-black uppercase tracking-widest bg-black text-white hover:scale-[1.02] transition-transform" disabled={loading}>
                   {loading ? (
-                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Processing Insight...</>
+                    <><Loader2 className="mr-2 h-5 w-5 animate-spin" /> Analyzing...</>
                   ) : (
                     <><Send className="mr-2 h-5 w-5" /> Generate Action</>
                   )}
@@ -109,38 +114,25 @@ export default function ZeroDashboardPage() {
           </Card>
 
           {result && (
-            <div className="space-y-6 animate-in slide-in-from-right-4 duration-300">
-              <div className="flex items-center justify-between">
-                <h2 className="text-xl font-bold text-primary flex items-center gap-2">
-                  <Bell className="h-5 w-5 text-accent" />
-                  Live Notification Simulation
-                </h2>
-              </div>
+            <div className="space-y-8 animate-reveal pb-20">
+              <h2 className="text-[10px] font-black uppercase tracking-[0.5em] text-black/40">Action Identified</h2>
               
-              <div className="bg-slate-900 p-8 rounded-3xl shadow-2xl relative border-4 border-slate-800">
-                <div className="absolute top-4 right-8 flex gap-2">
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
-                  <div className="w-3 h-3 rounded-full bg-yellow-500" />
-                  <div className="w-3 h-3 rounded-full bg-green-500" />
+              <div className="bg-black text-white p-12 shadow-2xl border-l-[16px] border-white/20">
+                <div className="flex items-start gap-8 mb-12">
+                  <div className="bg-white/10 p-4 rounded-none border border-white/20">
+                    {tool === 'Slack' ? <Slack className="h-8 w-8" /> : <ClipboardList className="h-8 w-8" />}
+                  </div>
+                  <div className="space-y-4">
+                    <div className="text-[10px] font-black uppercase tracking-widest opacity-40">Direct Injection Payload</div>
+                    <div className="text-3xl font-black italic uppercase tracking-tighter leading-none">
+                      {result.actionableInsight}
+                    </div>
+                  </div>
                 </div>
-                
-                <div className="space-y-6">
-                  <div className="flex items-start gap-4">
-                    <div className="bg-slate-700 p-2 rounded-lg">
-                      {tool === 'Slack' ? <Slack className="h-5 w-5 text-white" /> : <ClipboardList className="h-5 w-5 text-white" />}
-                    </div>
-                    <div className="space-y-2">
-                      <div className="text-xs font-bold text-slate-500 uppercase tracking-widest">Bot Output</div>
-                      <div className="bg-slate-800 p-4 rounded-xl border border-slate-700 text-blue-400 font-mono text-lg leading-relaxed shadow-inner">
-                        {result.actionableInsight}
-                      </div>
-                    </div>
-                  </div>
 
-                  <div className="pt-6 border-t border-slate-800">
-                    <div className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3">AI Reasoning (Strategic)</div>
-                    <p className="text-slate-400 text-sm leading-relaxed italic">{result.explanation}</p>
-                  </div>
+                <div className="pt-10 border-t border-white/10">
+                  <div className="text-[10px] font-black uppercase tracking-widest opacity-40 mb-4">Strategic Reasoning</div>
+                  <p className="text-lg font-medium italic opacity-80 leading-relaxed">{result.explanation}</p>
                 </div>
               </div>
             </div>

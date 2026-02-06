@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * CORE PHILOSOPHY
+     * This ruleset implements a Role-Based Access Control (RBAC) model for a Content Management System (CMS).
+     * It distinguishes between 'public' content (images) and 'administrative' metadata (roles).
+     *
+     * DATA STRUCTURE
+     * - /images/{imageId}: A flat collection containing metadata for all assets in the CMS.
+     * - /roles_admin/{userId}: A lookup collection where the presence of a document matching a user's UID grants administrative privileges.
+     *
+     * KEY SECURITY DECISIONS
+     * 1. Public Read Access: Since this is a CMS, images are globally readable to allow for website/app delivery.
+     * 2. Role-Based Writes: All write operations (create, update, delete) on CMS content are restricted to users identified as administrators.
+     * 3. Role lookup: Administrative status is determined by a fast `exists()` check against the /roles_admin collection.
+     * 4. Relational Integrity: In prototyping mode, we strictly enforce that the internal 'id' of an image matches its Firestore document ID to ensure data consistency.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the request is from an authenticated user. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Checks if the authenticated user has a corresponding document in the roles_admin collection. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /** @description Verifies that the document exists for update or delete operations. */
+    function isExisting() {
+      return resource != null;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Controls access to the administrative role mapping.
+     * @path /roles_admin/{userId}
+     * @allow (get) If the user is checking their own role status.
+     * @deny (list) For non-admin users to prevent discovery of the admin roster.
+     * @principle Restricts access to sensitive authorization metadata.
+     */
+    match /roles_admin/{userId} {
+      allow get: if isSignedIn() && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      // Role management is typically handled via Admin SDK or manual console entry in this prototype phase.
+      allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Manages image metadata for the Quasar Analytics CMS.
+     * @path /images/{imageId}
+     * @allow (get, list) For all users to facilitate public content delivery.
+     * @allow (create, update, delete) For authorized administrators only.
+     * @deny (write) For any user not present in the /roles_admin collection.
+     * @principle Implements global role-based write access for shared CMS resources.
+     */
+    match /images/{imageId} {
+      // Read access is public for CMS content consumption
+      allow get, list: if true;
+
+      // Write access is strictly limited to authenticated admins
+      allow create: if isAdmin() && request.resource.data.id == imageId;
+      allow update: if isAdmin() && isExisting() && request.resource.data.id == resource.data.id;
+      allow delete: if isAdmin() && isExisting();
+    }
+  }
+}

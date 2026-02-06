@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Image": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Image",
+      "type": "object",
+      "description": "Represents an image that can be used within the Quasar Analytics CMS.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the image entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the image file."
+        },
+        "url": {
+          "type": "string",
+          "description": "URL where the image is hosted.",
+          "format": "uri"
+        },
+        "altText": {
+          "type": "string",
+          "description": "Alternative text for the image, used for accessibility."
+        },
+        "uploadDate": {
+          "type": "string",
+          "description": "Date and time when the image was uploaded.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "url",
+        "altText",
+        "uploadDate"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/images/{imageId}",
+        "definition": {
+          "entityName": "Image",
+          "schema": {
+            "$ref": "#/backend/entities/Image"
+          },
+          "description": "Stores image metadata for the CMS. Anyone who has the 'admin' role can edit content in this path. Authorization is determined by user's presence in /roles_admin.",
+          "params": [
+            {
+              "name": "imageId",
+              "description": "Unique identifier for the image."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "adminRole",
+          "schema": {
+            "$ref": "#/backend/entities/Image"
+          },
+          "description": "Indicates administrative privileges. Existence of a document with a user's ID grants admin access.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "User ID of the administrator."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to manage images for the Quasar Analytics CMS. It prioritizes authorization independence by storing all images under a dedicated collection, `images`. This approach avoids hierarchical dependencies, simplifying security rules and enabling atomic operations. Since all images are managed through the CMS, user-specific private image storage isn't necessary. Instead, access to create, read, update, and delete images can be controlled by global roles (e.g., admin) who are granted the right to edit CMS content. This design supports QAPs by enabling secure `list` operations, as all documents in the `images` collection share the same security requirements.  Global role authorization is managed through the `roles_admin` collection; if a user's UID exists as a document in that collection, the user is authorized as an administrator."
+  }
+}

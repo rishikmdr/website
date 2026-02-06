@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-bg",
+      "description": "Abstract futuristic data lines and deep purple glow",
+      "imageUrl": "https://images.unsplash.com/photo-1626908013351-800ddd734b8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBkYXRhfGVufDB8fHx8MTc3MDM2MTc0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract data"
+    },
+    {
+      "id": "data-subtraction",
+      "description": "Clean minimalist interface showing data being filtered",
+      "imageUrl": "https://images.unsplash.com/photo-1760462787813-a6fe0550bf41?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtaW5pbWFsaXN0JTIwZGF0YXxlbnwwfHx8fDE3NzAzNzg3MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "minimalist data"
+    },
+    {
+      "id": "zero-dashboard",
+      "description": "Mobile screen showing a simple notification for action",
+      "imageUrl": "https://images.unsplash.com/photo-1654764450232-d0724be6dcd7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtb2JpbGUlMjBpbnRlcmZhY2V8ZW58MHx8fHwxNzcwMzcxMTk3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile interface"
+    },
+    {
+      "id": "revenue-archaeologist",
+      "description": "Glowing data nodes in a dark archive",
+      "imageUrl": "https://images.unsplash.com/photo-1758730010177-1711515b7552?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxkYXJrJTIwYXJjaGl2ZXxlbnwwfHx8fDE3NzAzNzg3MzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "dark archive"
+    }
+  ]
 }

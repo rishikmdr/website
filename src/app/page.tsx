@@ -11,8 +11,7 @@ import {
   Target,
   Database,
   BarChart3,
-  ChevronRight,
-  User
+  ChevronRight
 } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 import { Button } from '@/components/ui/button';
@@ -104,10 +103,10 @@ export default function Home() {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-6 justify-center pt-8">
-            <Button size="lg" className="h-16 px-12 rounded-none text-lg font-bold tracking-tight bg-white text-black hover:bg-white/90 hover:scale-105 transition-all" asChild>
+            <Button size="lg" className="h-16 px-12 rounded-none text-lg font-bold tracking-tight bg-white text-black hover:bg-white/90 hover:scale-105 transition-all shadow-[8px_8px_0px_0px_rgba(255,255,255,0.2)]" asChild>
               <Link href="/services/narrative-first">Get Briefed</Link>
             </Button>
-            <Button size="lg" variant="outline" className="h-16 px-12 rounded-none border-2 border-white/20 text-white text-lg font-bold tracking-tight hover:bg-white hover:text-black transition-all" asChild>
+            <Button size="lg" className="h-16 px-12 rounded-none bg-transparent border-2 border-white text-white text-lg font-bold tracking-tight hover:bg-white hover:text-black transition-all" asChild>
               <Link href="#services">Our Protocol</Link>
             </Button>
           </div>
@@ -246,7 +245,7 @@ export default function Home() {
                   <div className="text-2xl font-black tracking-tighter leading-tight italic uppercase">
                     "Legacy archive scan identifies $2.4M in dormant recurring revenue. Reconciliation protocol recommended."
                   </div>
-                  <Button variant="outline" className="mt-8 h-12 rounded-none border-2 border-black font-black uppercase text-[10px] tracking-widest w-full hover:bg-black hover:text-white transition-all">
+                  <Button className="mt-8 h-12 rounded-none bg-black text-white font-black uppercase text-[10px] tracking-widest w-full hover:bg-black/90 transition-all">
                     Apply Action <ChevronRight size={14} className="ml-2" />
                   </Button>
                 </div>

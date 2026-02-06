@@ -86,14 +86,6 @@ export default function Home() {
         )}
         
         <div className="container relative z-10 mx-auto max-w-5xl text-center space-y-8 md:space-y-12 animate-reveal">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-none border border-white/20 text-[10px] font-black uppercase tracking-widest bg-white/5 backdrop-blur-md text-white mx-auto">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-            </span>
-            System Online: v2.0 Precise Output
-          </div>
-          
           <h1 className="text-5xl sm:text-7xl md:text-[10rem] font-black text-white tracking-tighter leading-[0.85] md:leading-[0.8] uppercase italic break-words">
             Subtract<br className="hidden sm:block" />The Noise.
           </h1>
